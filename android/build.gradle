@@ -1,0 +1,41 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    subprojects {
+    afterEvaluate {
+        if (project.name.contains("flutter_plugin_android_lifecycle") ||
+            project.name.contains("geocoding_android")) {
+            project.android.compileSdkVersion = 34
+        }
+    }
+}
+
+}
+
+buildscript {
+    ext.kotlin_version = '1.9.24' // or higher
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.3.0' // or a recent stable version 8.0.2
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24' //1.9.0
+    }
+}
+
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
